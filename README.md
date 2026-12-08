@@ -12,6 +12,9 @@ Assessment version: **2026.11** (`mle-v2026.11`). What changed between versions 
 
 
 ## How to run
+You need Docker, [uv](https://docs.astral.sh/uv/) (it installs Python 3.14 for you) and
+[just](https://github.com/casey/just). Setup takes about 5 minutes and doesn't count towards your time.
+
 ```bash
 1. just setup      # install the producer's dependencies
 2. just up         # start Postgres (with pgvector) and RabbitMQ
@@ -130,18 +133,6 @@ Use an open-source embedding model that runs on a laptop CPU. Don't call a paid 
   [fastembed](https://qdrant.github.io/fastembed/) or sentence-transformers. The panel in the mock above comes from it.
 - A placeholder while you build, such as a hashed bag-of-words vector, as long as you say so in `DESIGN.md`.
 
-## Getting started
-
-You need Docker, [uv](https://docs.astral.sh/uv/) (it installs Python 3.14 for you) and
-[just](https://github.com/casey/just). Setup takes about 5 minutes and doesn't count towards your time.
-
-```bash
-just setup      # install the producer's dependencies
-just up         # start Postgres (with pgvector) and RabbitMQ
-just publish    # publish the registry feed to the queue
-just down       # stop everything and delete the data
-```
-
 Postgres is at `postgresql://postgres:postgres@localhost:5432/companies`, and the RabbitMQ management UI is at
 http://localhost:15672 (user `guest`, password `guest`). If those ports are taken on your machine, export
 `POSTGRES_PORT`, `RABBITMQ_PORT` or `RABBITMQ_UI_PORT` in your shell before `just up`; `just publish` uses the same
@@ -161,42 +152,6 @@ http://localhost:15672 (user `guest`, password `guest`). If those ports are take
 ```
 
 Add whatever else you need (`uv add` for libraries).
-
-## How to submit
-
-1. Click **Use this template** → **Create a new repository**, and make it **public**. Any name is fine.
-2. Build your solution in your copy, with `DESIGN.md` at the top level.
-3. When you're done, fill in the [submission form](https://docs.google.com/forms/d/e/1FAIpQLSdjCsXP5jFrKrIi4krLVS8Sq0rhM4mLlhycpsAo34sSj4h3FA/viewform) with a link to your repo and your résumé.
-
-If the setup itself is broken (Docker, the services or the data won't start), open a
-[Setup problem](https://github.com/OneCreditMY/mle-take-home/issues/new?template=setup-problem.yml) issue. Issues are public, so don't put your
-solution or personal details in one.
-
-## Time
-
-Plan for **4 to 6 hours**, within 7 days of creating your copy, and stop at 6 hours. If you run out of time,
-write down what you'd do next. A clear, honest "here's what's left" counts in your favour.
-
-## What we look at
-
-- Does it work, and does it keep working?
-- How you tested it.
-- How you reasoned about your choices and assumptions in `DESIGN.md`.
-- How readable your code is.
-
-We don't expect a perfect or complete solution.
-
-## Using AI tools
-
-Go ahead. Tell us in `DESIGN.md` which tools you used and for what. In the interview we'll ask you
-to walk us through your code, so make sure you understand everything you submit.
-
-## After you submit
-
-- We review your work as soon as we can.
-- If we move forward, the next interview is a walkthrough of your code with us.
-- Either way, you'll get written feedback by email.
-- Your repo stays yours. Keep it public as a portfolio piece if you like.
 
 ## About the data
 
